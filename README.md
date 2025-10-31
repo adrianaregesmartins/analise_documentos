@@ -1,12 +1,3 @@
-
-
-
-ChatGPT
-Você disse:
-Vc consegue acessar links, baixar documentos  ou acessar os documentos a partir dos links, extrair os dados desses documentos e exportar os dados extraídos pra um Excel ou outra arquivo de dados 
-O ChatGPT disse:
-Consigo — com algumas condições. Explico como posso ajudar e o que não consigo fazer, e você escolhe o caminho:
-
 O que eu posso fazer agora (se você me der os links ou os arquivos):
 • Abrir links públicos e baixar arquivos acessíveis sem login (PDF, DOCX, XLSX, imagens, HTML).
 • Extrair texto de PDFs (páginas inteiras ou campos específicos), de Word, de HTML e de imagens (OCR).
