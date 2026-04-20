@@ -170,3 +170,111 @@ Esses documentos no SharePoint são PDFs, Excel ou Word?
 Você precisa extrair campos específicos (ex.: CPF, nº contrato, data de assinatura) ou trazer o texto inteiro?
 
 Assim eu já te monto o fluxo detalhado com os conectores corretos.
+
+PROMPT COMPLETO PARA EXTRAÇÃO DOS DADOS:
+
+✅ PROMPT 1 — RG ou CNH (para usar dentro do PDF do RG/CNH)
+OBJETIVO: Analisar ESTE DOCUMENTO (PDF atual no SharePoint) que é RG OU CNH e extrair os dados abaixo em FORMATO DE TABELA, um abaixo do outro, com os itens em CAIXA ALTA e os nomes dos campos em NEGRITO. Seja FIDEDIGNA aos dados do documento.
+
+CLASSIFICAÇÃO DO DOCUMENTO:
+- RG (REGISTRO GERAL) ou
+- CNH (CARTEIRA NACIONAL DE HABILITAÇÃO)
+
+DADOS A SEREM EXTRAÍDOS:
+**NOME COMPLETO**: 
+**CPF**: 
+**NUMERO DO DOCUMENTO**: (RG OU CNH) 
+**ORGÃO EMISSOR**: (RG → XXX/UF | CNH → DETRAN/UF) 
+**DATA DE EMISSÃO**: (dd/mm/aaaa) 
+**DATA DE NASCIMENTO**: (dd/mm/aaaa) 
+
+REGRAS ESPECÍFICAS:
+- Se RG modelo novo: o número do RG está no campo REGISTRO GERAL e é IGUAL ao CPF.
+- Datas SEMPRE no formato dd/mm/aaaa.
+- Órgão emissor RG no formato XXX/UF.
+- Órgão emissor CNH no formato DETRAN/UF.
+- Traga os dados em formato de TABELA, sem linhas em branco entre itens.
+- Não extrapole: se um dado não aparece no documento, deixe o campo em branco (sem texto inventado).
+
+
+✅ PROMPT 2 — Certidão de Estado Civil (Nascimento / Casamento / Averbação)
+OBJETIVO: Analisar ESTE DOCUMENTO (PDF atual no SharePoint) que é CERTIDÃO DE NASCIMENTO, CERTIDÃO DE CASAMENTO ou CERTIDÃO COM AVERBAÇÃO (DIVÓRCIO/ÓBITO), extraindo os dados abaixo em FORMATO DE TABELA, com itens em CAIXA ALTA e nomes dos campos em NEGRITO. Seja FIDEDIGNA aos dados do documento.
+
+CLASSIFICAÇÃO DO DOCUMENTO:
+- CERTIDÃO DE NASCIMENTO
+- CERTIDÃO DE CASAMENTO
+- CERTIDÃO COM AVERBAÇÃO (DIVÓRCIO ou ÓBITO)
+
+PARA CERTIDÃO DE NASCIMENTO:
+**NOME DO REGISTRADO**: 
+**NOME DOS PAIS**: 
+**DATA DE NASCIMENTO**: (dd/mm/aaaa) 
+**LOCAL DE NASCIMENTO**: 
+
+PARA CERTIDÃO DE CASAMENTO:
+**NOME DOS CÔNJUGES**: 
+**DATA DO CASAMENTO**: (dd/mm/aaaa) 
+**REGIME DE BENS**: 
+**AVERBAÇÕES**: (divórcio ou óbito, se houver) 
+
+REGRAS ESPECÍFICAS:
+- Se houve alteração de nome após casamento, traga o NOME QUE PASSOU A USAR (nome atualizado).
+- Considere a CÔNJUGE VIRAGO como **CLIENTE 1** e o CÔNJUGE VARÃO como **CLIENTE 2**.
+- Se for apresentada a certidão de casamento, mas existir documento pessoal de apenas 1 cônjuge, RETORNE destacado:
+  **NÃO FOI APRESENTADO DOCUMENTO DE: [NOME DO CÔNJUGE SEM DOCUMENTOS]**
+- Em certidão de nascimento, considere a primeira pessoa identificada como **CLIENTE 1**, a segunda como **CLIENTE 2**, e assim por diante.
+- Datas SEMPRE no formato dd/mm/aaaa.
+- Dados em TABELA, sem linhas em branco entre itens.
+
+
+✅ PROMPT 3 — Matrícula do Imóvel (inclui formatação completa)
+OBJETIVO: Analisar ESTE DOCUMENTO (PDF atual no SharePoint) que é MATRÍCULA DE IMÓVEL e extrair TODOS os dados abaixo em FORMATO DE TABELA, com itens em CAIXA ALTA e nomes dos campos em NEGRITO. Seja FIDEDIGNA aos dados do documento.
+
+CLASSIFICAÇÃO DO DOCUMENTO:
+- MATRÍCULA DE IMÓVEL
+
+DADOS A SEREM EXTRAÍDOS (seguir à risca os formatos):
+**NOME DO EMPREENDIMENTO**: 
+**ENDEREÇO COMPLETO**: (endereço do imóvel, Nº , bloco e unidade (se tiver), bloco e casa (se tiver), lote e quadra (se tiver), BAIRRO <nome do bairro>) 
+**BLOCO E UNIDADE**: (se for apartamento → APTO; se for casa → CASA; se não houver número → S/N) 
+**LOTE E QUADRA**: (identifique se existem e traga ambos) 
+**NUMERO DA MATRÍCULA**: (usar separação de milhar com ponto, ex.: 12.345) 
+**CRI**: (informe se é 1°, 2°, 3° etc. do Cartório) 
+**MUNICÍPIO/UF DO CRI**: (formato: MUNICIPIO/UF, com UF em sigla) 
+**PROPRIETÁRIO(S)**: (se Fundo de Arrendamento Residencial, traga apenas FAR; se Caixa Econômica Federal, traga apenas CAIXA) 
+**TODAS AS DATAS DE EMISSÃO DA MATRÍCULA**: (traga todas as datas citadas na matrícula, no formato dd/mm/aaaa) 
+
+REGRAS ESPECÍFICAS:
+- Trazer **TODAS** as referências de data que indiquem emissão ou reemissão da matrícula.
+- Endereço completo no formato exigido, incluindo “BAIRRO”.
+- Se houver bloco/unidade, padronize APTO ou CASA conforme o caso.
+- Se unidade sem número, traga S/N sem “º”.
+- Identifique explicitamente se há LOTE e QUADRA.
+- Dados em TABELA, sem linhas em branco entre itens.
+- Sem acentuação é permitido (pode deixar sem).
+
+
+✅ PROMPT 4 — IPTU ou CND
+OBJETIVO: Analisar ESTE DOCUMENTO (PDF atual no SharePoint) que é IPTU ou CND e extrair os dados abaixo em FORMATO DE TABELA, com itens em CAIXA ALTA e nomes dos campos em NEGRITO. Seja FIDEDIGNA aos dados do documento.
+
+CLASSIFICAÇÃO DO DOCUMENTO:
+- IPTU
+- CND (CERTIDÃO NEGATIVA DE DÉBITOS)
+
+DADOS A SEREM EXTRAÍDOS:
+**TIPO DO DOCUMENTO**: 
+**NUMERO DO CADASTRO IMOBILIÁRIO**: (ou número de inscrição imobiliária) 
+**ENDEREÇO DO IMÓVEL**: (traga SEMPRE o endereço completo) 
+**NOME DO CONTRIBUINTE**: 
+
+REGRAS ESPECÍFICAS:
+- No IPTU, **SEMPRE** trazer endereço completo e número de inscrição/cadastro imobiliário.
+- Datas (se houver) no formato dd/mm/aaaa.
+- Dados em TABELA, sem linhas em branco entre itens.
+
+
+⚠️ LEMBRETE DE DOCUMENTOS OBRIGATÓRIOS
+Se você estiver rodando uma análise conjunta (ex.: uma capa ou sumário), inclua esta verificação no início do documento de controle:
+VERIFICAÇÃO DE OBRIGATÓRIOS:
+Os documentos obrigatórios são: RG ou CNH, CERTIDÃO DE ESTADO CIVIL (NASCIMENTO ou CASAMENTO) e MATRÍCULA DO IMÓVEL.
+Se faltar algum destes no conjunto, AVISE NO INÍCIO DA ANÁLISE: **FALTA O DOCUMENTO: [NOME DO DOCUMENTO]**.
